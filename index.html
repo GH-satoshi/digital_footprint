@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無言の自己紹介 — このページを開いた瞬間の記録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #12181f;
+    --ink-2: #1b2530;
+    --paper: #ece5d6;
+    --paper-dim: #cbc2ad;
+    --gold: #d99a3e;
+    --gold-dim: #a97a30;
+    --teal: #4f8a80;
+    --red: #b5502f;
+    --line: rgba(236, 229, 214, 0.14);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Noto Sans JP', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image:
+      radial-gradient(ellipse at 20% -10%, rgba(217,154,62,0.08), transparent 55%),
+      radial-gradient(ellipse at 90% 10%, rgba(79,138,128,0.08), transparent 50%);
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 56px 24px 100px; }
+
+  /* ---------- HERO ---------- */
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 7px; height: 7px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.6s infinite;
+    flex-shrink: 0;
+  }
+  @keyframes pulse {
+    0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(181,80,47,0.5);}
+    50% { opacity: 0.5; box-shadow: 0 0 0 5px rgba(181,80,47,0);}
+  }
+  h1 {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 900;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1.25;
+    margin: 0 0 20px;
+    letter-spacing: -0.01em;
+  }
+  h1 span { color: var(--gold); }
+  .lede {
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--paper-dim);
+    max-width: 640px;
+    margin: 0 0 40px;
+  }
+  .counter-row {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    padding: 20px 24px;
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    margin-bottom: 56px;
+  }
+  .counter-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 40px;
+    color: var(--gold);
+    min-width: 64px;
+  }
+  .counter-label {
+    font-size: 14px;
+    color: var(--paper-dim);
+    line-height: 1.6;
+  }
+  .counter-label b { color: var(--paper); }
+
+  /* ---------- SECTION LABEL ---------- */
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 64px 0 24px;
+  }
+  .section-label .tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ink);
+    background: var(--gold);
+    padding: 4px 10px;
+    border-radius: 3px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .section-label h2 {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* ---------- CASE FILE GRID ---------- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 18px 16px;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .card.show {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  .card .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 0.08em;
+  }
+  .card .field {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--paper);
+    margin: 6px 0 8px;
+  }
+  .card .value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    color: var(--teal);
+    word-break: break-all;
+    line-height: 1.5;
+    min-height: 20px;
+  }
+  .card .note {
+    font-size: 12px;
+    color: var(--paper-dim);
+    line-height: 1.6;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+  }
+  .card.stamped::before {
+    content: "取得済み";
+    position: absolute;
+    top: 14px; right: 14px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    border: 1px solid var(--red);
+    padding: 2px 6px;
+    border-radius: 2px;
+    transform: rotate(6deg);
+    opacity: 0.85;
+  }
+
+  /* ---------- EXPLANATION ---------- */
+  .explain {
+    font-size: 15px;
+    line-height: 1.95;
+    color: var(--paper-dim);
+    max-width: 680px;
+  }
+  .explain p { margin: 0 0 16px; }
+  .explain b { color: var(--paper); font-weight: 700; }
+  .explain a { color: var(--gold); }
+
+  .callout {
+    background: rgba(217,154,62,0.08);
+    border-left: 3px solid var(--gold);
+    padding: 16px 20px;
+    border-radius: 0 4px 4px 0;
+    font-size: 14px;
+    line-height: 1.85;
+    color: var(--paper);
+    margin: 24px 0;
+  }
+  .callout b { color: var(--gold); }
+
+  .teach-box {
+    background: var(--ink-2);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 24px 26px;
+    margin-top: 12px;
+  }
+  .teach-box ol {
+    margin: 0; padding-left: 20px;
+    font-size: 14px;
+    line-height: 2.1;
+    color: var(--paper-dim);
+  }
+  .teach-box li b { color: var(--paper); }
+
+  footer {
+    margin-top: 72px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--paper-dim);
+    font-family: 'JetBrains Mono', monospace;
+    line-height: 1.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .card { transition: none; }
+    .eyebrow::before { animation: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">LIVE CAPTURE — 今この瞬間の記録</div>
+  <h1>あなたは何も<br><span>入力していない</span>。<br>でも、もう伝わっている。</h1>
+  <p class="lede">
+    ページを開いただけ。ボタンも押していないし、名前も打っていない。
+    それでもブラウザは、下のデータをこのページに向かって自動的に送っています。
+    ひとつずつ、実際にあなたの端末から取得して並べてみます。
+  </p>
+
+  <div class="counter-row">
+    <div class="counter-num" id="counterNum">0</div>
+    <div class="counter-label">項目の情報が、<b>クリック不要・入力不要</b>で自動取得されました。<br>下にスクロールすると、ひとつずつ現れます。</div>
+  </div>
+
+  <div class="section-label"><span class="tag">FILE 01</span><h2>端末とブラウザについて</h2></div>
+  <div class="grid" id="gridDevice"></div>
+
+  <div class="section-label"><span class="tag">FILE 02</span><h2>画面とネットワークについて</h2></div>
+  <div class="grid" id="gridScreen"></div>
+
+  <div class="section-label"><span class="tag">FILE 03</span><h2>どこから来たか・いつ来たか</h2></div>
+  <div class="grid" id="gridSource"></div>
+
+  <div class="section-label"><span class="tag">FILE 04</span><h2>IPアドレスは？</h2></div>
+  <div class="grid" id="gridIP"></div>
+  <p class="explain" style="margin-top:16px;">
+    IPアドレスだけは、実は<b>JavaScriptだけでは直接取得できません</b>。ブラウザが意図的に隠しているからです。
+    ただし、サイトの<b>サーバー側には自動的に記録</b>されます。上のカードは、その様子を体験してもらうために、
+    外部の「自分のIPアドレスを教えてくれるサービス」に問い合わせて表示しています。つまりサーバーが普段こっそり見ているものを、今回は特別に本人にも見せている、という状態です。
+  </p>
+
+  <div class="section-label"><span class="tag">MEMO</span><h2>なぜ、こんなに伝わるの？</h2></div>
+  <div class="explain">
+    <p>
+      Webサイトを見るということは、<b>あなたの端末がサーバーに「これを送ってください」とリクエストを送り、
+      サーバーがページを返してくる</b>というやり取りです。このリクエストには、正しく画面を表示するために
+      必要な情報（画面サイズ、言語設定など）が最初から乗っています。悪意があってもなくても、
+      Webという仕組みそのものがそういう作りになっているのです。
+    </p>
+    <div class="callout">
+      <b>ポイント：</b>ここに並んだ情報だけで「あなたが誰か」は特定できません。
+      でも、これらを<b>組み合わせる</b>と、似た環境の人がほとんどいない「指紋」のようなものになることがあります。
+      これを専門用語で<b>フィンガープリンティング</b>と呼びます。Cookieを消しても、これだけで追跡され続けることがあります。
+    </div>
+    <p>
+      だからこそ「怪しいリンクを踏まなければ安全」ではなく、<b>ページを開いた時点で一定の情報はもう渡っている</b>
+      という前提を持っておくことが大切です。
+    </p>
+  </div>
+
+  <div class="section-label"><span class="tag">TEACH</span><h2>授業で使う人へ</h2></div>
+  <div class="teach-box">
+    <ol>
+      <li><b>比較させる：</b>スマホとPC、Wi-Fiと4Gなど、違う端末でこのページを開かせて、値がどう変わるか見比べさせると理解が深まります。</li>
+      <li><b>誤解を正す：</b>「シークレットモードなら何も伝わらない」は誤りです。IPアドレスやこの画面の情報はシークレットモードでも同じように送信されることを、実際に開いて確認させてください。</li>
+      <li><b>次の話につなげる：</b>ここから「Cookie」「トラッキング」「プライバシーポリシー」「VPN」といった話題に自然につなげられます。</li>
+      <li><b>安心材料も伝える：</b>この程度の情報だけで氏名や住所が分かるわけではないこと、危険なのは「自分から入力してしまう情報」であることも合わせて伝えると、過度な不安を防げます。</li>
+    </ol>
+  </div>
+
+  <footer>
+    ※ このページが取得した情報は、すべてあなたのブラウザの中だけで表示しており、どこにも保存・送信していません（IPアドレス確認のための外部通信を除く）。<br>
+    このコンテンツはWeb技術の仕組みを理解するための教材です。
+  </footer>
+</div>
+
+<script>
+(function() {
+  let count = 0;
+  const counterEl = document.getElementById('counterNum');
+
+  function bump() {
+    count++;
+    counterEl.textContent = count;
+  }
+
+  function addCard(gridId, field, value, note, delay) {
+    const grid = document.getElementById(gridId);
+    const card = document.createElement('div');
+    card.className = 'card';
+    const idx = (grid.children.length + 1).toString().padStart(2, '0');
+    card.innerHTML =
+      '<div class="num">EVIDENCE-' + idx + '</div>' +
+      '<div class="field">' + field + '</div>' +
+      '<div class="value">' + (value === undefined || value === null || value === '' ? '(取得不可)' : value) + '</div>' +
+      (note ? '<div class="note">' + note + '</div>' : '');
+    grid.appendChild(card);
+    setTimeout(function() {
+      card.classList.add('show');
+      card.classList.add('stamped');
+      bump();
+    }, delay);
+  }
+
+  let d = 0;
+  const step = 90;
+
+  // FILE 01 — Device & browser
+  addCard('gridDevice', 'OS・ブラウザの詳細', navigator.userAgent, 'ブラウザの種類、バージョン、OSの情報がまとめて送られています。', d += step);
+  addCard('gridDevice', 'プラットフォーム', navigator.platform || '不明', 'Windows / Mac / Linux などの大枠の判定に使われます。', d += step);
+  addCard('gridDevice', 'CPUの論理コア数', navigator.hardwareConcurrency ? navigator.hardwareConcurrency + ' コア' : '不明', '端末の性能もある程度わかってしまいます。', d += step);
+  addCard('gridDevice', 'Cookieが使えるか', navigator.cookieEnabled ? '有効' : '無効', 'サイトを回るたびに、この設定も見られています。', d += step);
+
+  // FILE 02 — Screen & network
+  addCard('gridScreen', '画面サイズ（物理）', screen.width + ' × ' + screen.height + ' px', 'モニターやスマホ画面そのものの解像度です。', d += step);
+  addCard('gridScreen', '表示中のウィンドウサイズ', window.innerWidth + ' × ' + window.innerHeight + ' px', 'ブラウザをどれくらいの大きさで開いているか。', d += step);
+  addCard('gridScreen', '色の深度', screen.colorDepth + ' bit', 'モニターの表現できる色の数です。', d += step);
+  addCard('gridScreen', '画面の拡大率', window.devicePixelRatio, '高精細ディスプレイかどうかの判定に使われます。', d += step);
+  addCard('gridScreen', '回線の種類（推定）', (navigator.connection && navigator.connection.effectiveType) ? navigator.connection.effectiveType : '取得非対応のブラウザ', 'Wi-Fiか4Gかなど、おおよその通信環境が推測できることがあります。', d += step);
+
+  // FILE 03 — Where/when
+  addCard('gridSource', '表示言語の設定', (navigator.languages || [navigator.language]).join(', '), 'スマホやPCに設定した言語がそのまま伝わります。', d += step);
+  addCard('gridSource', 'タイムゾーン', Intl.DateTimeFormat().resolvedOptions().timeZone, 'どの地域に住んでいるか、大まかに推測できます。', d += step);
+  addCard('gridSource', 'アクセス日時', new Date().toLocaleString('ja-JP'), 'いつ、何時何分にこのページを見たかの記録です。', d += step);
+  addCard('gridSource', 'リンク元（リファラ）', document.referrer || '(直接入力・お気に入りなど)', 'どのページ・どのリンクを経由してここに来たかが伝わります。SNS経由だとそのURLが渡ることもあります。', d += step);
+
+  // FILE 04 — IP (external lookup, best-effort)
+  const ipDelay = d += step;
+  addCard('gridIP', 'あなたのIPアドレス', '取得中…', 'これはサーバー側が普段記録しているものを、体験のために表示しています。', ipDelay);
+
+  setTimeout(function() {
+    fetch('https://api.ipify.org?format=json')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        const valueEl = document.querySelectorAll('#gridIP .value')[0];
+        if (valueEl) valueEl.textContent = data.ip;
+      })
+      .catch(function() {
+        const valueEl = document.querySelectorAll('#gridIP .value')[0];
+        if (valueEl) valueEl.textContent = '(この環境では外部取得がブロックされています／実際のサイトではサーバーログに記録されます)';
+      });
+  }, ipDelay + 200);
+
+})();
+</script>
+</body>
+</html>
